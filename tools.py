@@ -11,6 +11,13 @@ _merchant_urls = ["http://localhost:8081", "http://localhost:8082"]
 _ucp = UCPClient()
 _ap2 = AP2Handler()
 
+"""
+UCPClient and AP2Handler, are hand-written helper classes we created for this codelab to simulate interaction with the mock merchants. Since official UCP and AP2 SDKs are not yet available, we are using these helpers to bridge the gap. In a production environment, you would use the official SDKs once they become available.
+For now, treat them as helper objects:
+* _ucp.discover(url): Fetches a merchant's profile.
+* _ucp.mcp_call(url, method, params): Sends a JSON-RPC 2.0 request to the merchant's MCP endpoint.
+"""
+
 async def discover_theaters() -> str:
     """Discover available theater merchants and their capabilities via UCP."""
     theaters = []
